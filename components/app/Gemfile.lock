@@ -258,9 +258,9 @@ GEM
       rack (>= 3)
     rainbow (3.1.1)
     rake (13.3.1)
-    redis (6.0.0)
-      redis-client (= 0.30.1)
-    redis-client (0.30.1)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     regexp_parser (2.12.0)
     reline (0.6.3)
