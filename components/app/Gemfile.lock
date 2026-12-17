@@ -11,13 +11,13 @@ GIT
 
 GIT
   remote: https://github.com/bblimke/webmock.git
-  revision: c02ac7f89eb8cbbb5ac03e4d923b7564e251054c
+  revision: 540eaf14f01b98284e71fa7c27b901a542fe8f01
   specs:
-    webmock (5.1.0)
+    webmock (5.1.1)
       addressable (>= 2.8.0)
       crack (>= 0.4.6)
       diff-lcs (>= 1.3, < 3)
-      hashdiff (>= 0.4.0, < 2.0.0)
+      hashdiff (>= 0.4.0, < 3)
 
 GIT
   remote: https://github.com/somleng/adhearsion.git
@@ -177,7 +177,7 @@ GEM
     ffi (1.17.4-x86_64-linux-musl)
     future-resource (1.1.0)
     has-guarded-handlers (1.6.3)
-    hashdiff (1.3.0)
+    hashdiff (2.0.0)
     http (6.0.5)
       http-cookie (~> 1.0)
       llhttp (~> 0.6.1)
@@ -269,7 +269,7 @@ GEM
     regexp_parser (2.13.4)
     reline (0.6.3)
       io-console (~> 0.5)
-    rexml (3.4.7)
+    rexml (3.4.8)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
