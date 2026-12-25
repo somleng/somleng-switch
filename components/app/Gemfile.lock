@@ -236,7 +236,7 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    phony (3.0.9)
+    phony (3.1.0)
     prism (2.1.0)
     prism (2.1.0-aarch64-linux-musl)
     prism (2.1.0-arm64-darwin)
