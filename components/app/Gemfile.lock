@@ -11,7 +11,7 @@ GIT
 
 GIT
   remote: https://github.com/bblimke/webmock.git
-  revision: 8a63c25d28b71b8f24d063372a849cb8adb607aa
+  revision: 147380e1244f38522d43ea6e5dcabfa261ac4ed0
   specs:
     webmock (6.0.0)
       addressable (>= 2.8.0)
