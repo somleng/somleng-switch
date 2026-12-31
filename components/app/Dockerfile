@@ -1,4 +1,4 @@
-ARG RUBY_VERSION=3.3
+ARG RUBY_VERSION=3.4
 FROM public.ecr.aws/docker/library/ruby:$RUBY_VERSION-alpine AS build-image
 
 ARG APP_ROOT="/app"
