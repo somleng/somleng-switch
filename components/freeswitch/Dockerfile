@@ -81,7 +81,7 @@ RUN ./bootstrap.sh -j && \
 COPY src/mod/mod_twilio_stream /usr/src/mod_twilio_stream
 RUN mkdir -p /usr/src/mod_twilio_stream/build && \
     cd /usr/src/mod_twilio_stream/build && \
-    cmake -DCMAKE_INSTALL_PREFIX=/usr .. && \
+    cmake -DINSTALL_MOD_DIR=/usr/lib/freeswitch/mod .. && \
     make -j$(nproc) && \
     make install
 
