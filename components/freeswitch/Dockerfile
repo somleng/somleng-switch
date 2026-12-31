@@ -34,6 +34,9 @@ RUN git clone --depth 1 https://github.com/freeswitch/spandsp.git && \
     make install && \
     ldconfig
 
+# TODO: Debug only. Remove this
+RUN find /usr -name 'libspandsp.so*' -ls
+
 # 3. Build FreeSWITCH from source (resolves latest tag in the given series)
 ARG FREESWITCH_SERIES=v1.11
 WORKDIR /usr/src
