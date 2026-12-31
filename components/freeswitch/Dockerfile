@@ -118,7 +118,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install runtime libraries only
 RUN apt-get update && apt-get install --no-install-recommends -yq \
     ca-certificates curl ffmpeg jq libcurl4 libedit2 libexpat1 libflite1 \
-    libldns3 liblua5.3-0 libminiupnpc17 libmp3lame0 libmpg123-0 libnatpmp1 libopus0 libpcre2-8-0 libpcre3 \
+    libldns3 liblua5.3-0 libminiupnpc17 libmp3lame0 libmpg123-0 libnatpmp1 libodbc2 libopus0 libpcre2-8-0 libpcre3 \
     libshout3 libsndfile1 libspeex1 libspeexdsp1 libsqlite3-0 libsrtp2-1 libssl3 \
     libtiff6 libuuid1 lua-cjson lua-socket netcat-traditional sipsak zlib1g \
     && rm -rf /var/lib/apt/lists/*
