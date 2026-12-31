@@ -37,7 +37,11 @@ source $current_dir/../support/test_helpers.sh
 scenario=$current_dir/../../scenarios/uac_connect.xml
 artifacts_dir=connect_stream_test_files
 
-media_server="$(dig +short freeswitch)"
+media_server="$(dig +short freeswitch | head -n 1)"
+if [ -z "$media_server" ]; then
+    echo "ERROR: Could not resolve freeswitch IP"
+    exit 1
+fi
 
 reset_opensips_db
 create_load_balancer_entry "gw" "5060"
@@ -61,6 +65,7 @@ reset_opensips_db
 
 # kill tcpdump
 kill $tcpdump_pid
+wait $tcpdump_pid 2>/dev/null || true
 
 # extract RTP from PCAP
 tshark -n -r $artifacts_dir/uac_connect.pcap -2 -R rtp -T fields -e rtp.payload | tr -d '\n',':' | xxd -r -p > $artifacts_dir/uac_connect.rtp
@@ -99,7 +104,8 @@ if [[ "$marks_echoed" != "start audio " ]]; then
 fi
 
 log_file=$(find_sipp_log_file $scenario)
-# Assert correct IP in SDP
-if ! assert_in_file $log_file "c=IN IP4 $media_server"; then
-	exit 1
+if ! assert_in_file "$log_file" "c=IN IP4 $media_server"; then
+    echo "ERROR: Expected 'c=IN IP4 $media_server' in $log_file"
+    grep "c=IN IP4" "$log_file" || true
+    exit 1
 fi
