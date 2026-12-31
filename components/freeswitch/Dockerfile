@@ -148,7 +148,9 @@ COPY --link --from=aws-cli /usr/local/aws-cli/ /usr/local/aws-cli/
 COPY --link --from=aws-cli /usr/local/bin/ /usr/local/bin
 COPY --link docker-entrypoint.sh /docker-entrypoint.sh
 
-RUN ldconfig
+RUN ldconfig && \
+    ldd /usr/bin/freeswitch && \
+    (ldd /usr/bin/freeswitch | grep -q "not found" && exit 1 || true)
 
 EXPOSE 5060/udp
 EXPOSE 5080/udp
