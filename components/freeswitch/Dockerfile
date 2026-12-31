@@ -19,7 +19,7 @@ WORKDIR /usr/src
 RUN git clone --depth 1 https://github.com/freeswitch/sofia-sip.git && \
     cd sofia-sip && \
     ./bootstrap.sh && \
-    ./configure --prefix=/usr && \
+    ./configure --prefix=/usr --libdir=/usr/lib && \
     make -j$(nproc) && \
     make install && \
     ldconfig
@@ -29,7 +29,7 @@ WORKDIR /usr/src
 RUN git clone --depth 1 https://github.com/freeswitch/spandsp.git && \
     cd spandsp && \
     ./bootstrap.sh && \
-    ./configure --prefix=/usr && \
+    ./configure --prefix=/usr --libdir=/usr/lib && \
     make -j$(nproc) && \
     make install && \
     ldconfig
