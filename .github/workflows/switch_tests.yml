@@ -20,10 +20,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install native dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install libpcre3-dev
+      # - name: Install native dependencies
+      #   run: |
+      #     sudo apt-get update
+      #     sudo apt-get install libpcre2-dev
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
