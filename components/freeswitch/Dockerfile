@@ -19,7 +19,7 @@ WORKDIR /usr/src
 RUN git clone --depth 1 https://github.com/freeswitch/sofia-sip.git && \
     cd sofia-sip && \
     ./bootstrap.sh && \
-    ./configure --prefix=/usr --libdir=/usr/lib && \
+    ./configure --prefix=/usr && \
     make -j$(nproc) && \
     make install && \
     ldconfig
@@ -29,13 +29,10 @@ WORKDIR /usr/src
 RUN git clone --depth 1 https://github.com/freeswitch/spandsp.git && \
     cd spandsp && \
     ./bootstrap.sh && \
-    ./configure --prefix=/usr --libdir=/usr/lib && \
+    ./configure --prefix=/usr && \
     make -j$(nproc) && \
     make install && \
     ldconfig
-
-# TODO: Debug only. Remove this
-RUN find /usr -name 'libspandsp.so*' -ls
 
 # 3. Build FreeSWITCH from source (resolves latest tag in the given series)
 ARG FREESWITCH_SERIES=v1.11
@@ -135,7 +132,7 @@ RUN groupadd -r freeswitch || true && \
 COPY --from=freeswitch-build /usr/bin/freeswitch /usr/bin/fs_cli /usr/bin/
 COPY --from=freeswitch-build /usr/lib/libfreeswitch* /usr/lib/
 COPY --from=freeswitch-build /usr/lib/libsofia-sip-ua* /usr/lib/
-COPY --from=freeswitch-build /usr/lib/libspandsp* /usr/lib/
+COPY --from=freeswitch-build /usr/lib/*/libspandsp.so* /usr/lib/
 COPY --from=freeswitch-build /usr/lib/freeswitch/mod/ /usr/lib/freeswitch/mod/
 
 # Copy the Freeswitch configuration, scripts, and bin files
