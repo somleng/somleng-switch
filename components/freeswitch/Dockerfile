@@ -81,7 +81,7 @@ RUN ./bootstrap.sh -j && \
 COPY src/mod/mod_twilio_stream /usr/src/mod_twilio_stream
 RUN mkdir -p /usr/src/mod_twilio_stream/build && \
     cd /usr/src/mod_twilio_stream/build && \
-    cmake .. && \
+    cmake -DCMAKE_INSTALL_PREFIX=/usr .. && \
     make -j$(nproc) && \
     make install
 
