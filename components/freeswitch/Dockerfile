@@ -109,6 +109,12 @@ RUN git clone https://github.com/xadhoom/mod_bcg729 && \
     make -j$(nproc) && \
     make install
 
+RUN mkdir -p /out/lib && \
+    cp -a /usr/lib/libfreeswitch.so* /out/lib/ && \
+    cp -a /usr/lib/libsofia-sip-ua.so* /out/lib/ && \
+    cp -a /usr/lib/*/libspandsp.so* /out/lib/ 2>/dev/null || \
+    cp -a /usr/lib/libspandsp.so* /out/lib/
+
 FROM public.ecr.aws/aws-cli/aws-cli AS aws-cli
 
 FROM public.ecr.aws/docker/library/debian:bookworm-slim
@@ -130,9 +136,7 @@ RUN groupadd -r freeswitch || true && \
 
 # Copy compiled FreeSWITCH binaries, libs, and custom modules from build stage
 COPY --from=freeswitch-build /usr/bin/freeswitch /usr/bin/fs_cli /usr/bin/
-COPY --from=freeswitch-build /usr/lib/libfreeswitch* /usr/lib/
-COPY --from=freeswitch-build /usr/lib/libsofia-sip-ua* /usr/lib/
-COPY --from=freeswitch-build /usr/lib/*/libspandsp.so* /usr/lib/
+COPY --from=freeswitch-build /out/lib/ /usr/lib/
 COPY --from=freeswitch-build /usr/lib/freeswitch/mod/ /usr/lib/freeswitch/mod/
 
 # Copy the Freeswitch configuration, scripts, and bin files
