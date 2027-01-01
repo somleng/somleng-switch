@@ -25,7 +25,7 @@ The Client Gateway is an OpenSIPS powered SIP proxy designed to be deployed to a
 
 Unlike the Public Gateway, the Client Gateway uses SIP registration for authentication which is configured from the Somleng Dashboard via [Client Credentials Authentication](https://www.somleng.org/docs.html#sip_trunks_client_credentials_configuration).
 
-The Client Gateway also engages a [Media Proxy](#media_proxy) to bridge media between the FreeSWITCH containers and the client.
+The Client Gateway also engages a [Media Proxy](#media-proxy) to bridge media between the FreeSWITCH containers and the client.
 
 ### SomlengSWITCH Application
 
