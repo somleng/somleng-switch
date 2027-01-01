@@ -3,6 +3,8 @@
 <configuration name="switch.conf" description="Core Configuration">
   <settings>
     <param name="colorize-console" value="false"/>
+    <param name="event-heartbeat-interval" value="$${event_heartbeat_interval}"/>
+
     <param name="loglevel" value="$${log_level}"/>
 
     <param name="max-sessions" value="150"/>
