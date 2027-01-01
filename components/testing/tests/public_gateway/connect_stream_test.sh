@@ -124,9 +124,14 @@ ws_end="$(echo "$ws_line" | awk '{print $2}')"
 play_start="$(echo "$play_line" | awk '{print $1}')"
 play_end="$(echo "$play_line" | awk '{print $2}')"
 
-# Pad each slice slightly by 0.1s into the surrounding silence so silenceremove has a clean edge
-ws_slice_start="$(awk -v s="$ws_start" 'BEGIN { v = s - 0.1; print (v < 0 ? 0 : v) }')"
+# Anchor slice start to the known ~3s playback duration from the clean trailing edge
+# so an adjacent DTMF tone merged into the front of segment 2 is excluded.
 ws_slice_end="$(awk -v e="$ws_end" 'BEGIN { print e + 0.1 }')"
+ws_slice_start="$(awk -v s="$ws_start" -v e="$ws_end" 'BEGIN {
+    by_dur = e - 3.1;
+    v = (by_dur > s ? by_dur : s - 0.1);
+    print (v < 0 ? 0 : v);
+}')"
 play_slice_start="$(awk -v s="$play_start" 'BEGIN { v = s - 0.1; print (v < 0 ? 0 : v) }')"
 
 if [ -n "$play_end" ]; then
